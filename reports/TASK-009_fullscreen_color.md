@@ -1,11 +1,8 @@
 # TASK-009 — Full-screen green test (owner-requested)
 
-**Status: COMPLETE as a machine test; HUMAN VALIDATION PENDING.** One full-screen
-green frame (1440×2560, 32 bpp, 14 745 600 bytes) was written once into the visible
-framebuffer page, held 5 s, counted in memory (3 686 400 / 3 686 400 pixels) and
-restored from the pre-write copy (3 686 400 restored, 0 skipped). Whether the panel
-actually turned green is **not** stated by this report: it was not asked, and the
-supervisor will obtain the owner's direct answer in ChatGPT.
+> **Supervisor validation — definitive negative optical result:** The owner reported directly in ChatGPT after the test: „Nem jelent meg a zöld. Megint az adb engedély megléte jelent meg szöveges üzenetként a képernyőn.” (No green appeared; only the ADB root-authorization text notification appeared again.) Direct fbdev writes to the tested mapped visible page are therefore closed as the display route under the measured conditions. No further writes are authorized without a distinct, approved hypothesis.
+
+**Status: COMPLETE — machine write/readback/restoration successful; physical green display NOT OBSERVED, confirmed by direct owner report.** One full-screen green frame (1440×2560, 32 bpp, 14 745 600 bytes) was written once into the tested framebuffer page, held 5 s, counted in memory (3 686 400 / 3 686 400 pixels), and restored (3 686 400 restored, 0 skipped). The owner did not see green; only a root authorization notification appeared.
 
 ## 1. The record this task starts from
 
@@ -96,7 +93,7 @@ one file `chmod 700`); host and device md5 identical (`a552c4e211330b67a8945f0e9
 | 13 | SELinux after / new AVCs | `Enforcing`; `dmesg` filtered to `fb_fullscreen_green` → **0** | MEASURED |
 | 14 | Device memory after | `MemFree 81 340 kB` — the copy was released, no leak | MEASURED |
 | 15 | Cleanup | `rm` rc=0, `rmdir` rc=0, directory absent, `ls /data/local/tmp \| grep -c le1pro_` = 0 | MEASURED |
-| 16 | **Did the panel show green?** | not asked, not observed by the agent | **HUMAN VALIDATION PENDING** |
+| 16 | **Did the panel show green?** | owner directly reported no green, only the ADB root-authorization text notification | **HUMAN VALIDATION: negative** |
 
 ## 6. Exact output
 
@@ -153,17 +150,9 @@ is that repeated direct fbdev memory writes do not establish optical scan-out, a
 further write trials stop unless a new distinct hypothesis is approved.** Nothing in
 this report contradicts that outcome or pre-empts it.
 
-## 8. Recommendation
+## 8. Supervisor decision
 
-No further device experiment is proposed here. The next step is a **decision by the
-supervisor/owner**, not an action by the agent, with exactly two branches:
-
-1. The owner reports a green screen → this single observed frame is recorded as a
-   successful display trial of the fbdev write path, and coexistence/scan-out questions
-   move to a new, explicitly authorised hypothesis.
-2. The owner reports no green screen → the fbdev write route is closed for this device
-   (memory writes without scan-out), and any further display work must start from a
-   different hypothesis, e.g. an Android-surface application, rather than more writes.
+The owner reported no green screen. The YP-G70-style direct framebuffer-memory write route is **closed for the tested fb0 page and write mechanism, in the current Android configuration**. The strong machine result and negative optical result are consistent with a separate scan-out/compositor/overlay/commit path, not proof of which such path is active. Do not retry the same writes or write other pages without a genuinely distinct, approved hypothesis. A normal Android-surface application or separate documented graphics architecture research are potential future directions, not authorized by this report.
 
 ## 9. Publication
 
