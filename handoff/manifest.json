@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "project": "Le_1_Pro",
+  "phase": "preliminary_assessment_closed",
+  "snapshot_date": "2026-12-16",
+  "base_main_commit": "9af0f5684d130f62e323c9236cc2c5ce8c621215",
+  "task_branches": [
+    {
+      "branch": "task/001-initial-assessment",
+      "commit": "b828af7102e1296f8b37ecac3e0ee98d96f79c8c",
+      "artifacts": [
+        {
+          "path": "reports/TASK-001_initial_assessment.md",
+          "mode": "100644",
+          "sha": "fe787f580bd1e255f3abc1c22351f2733180b0a6",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "task/002-adb-assessment",
+      "commit": "a8c6eccc28f3faf719dc7d8087c9baa386bfe004",
+      "artifacts": [
+        {
+          "path": "reports/TASK-002_adb_assessment.md",
+          "mode": "100644",
+          "sha": "bbf60672b3a73712daf29416a715525ee027f522",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "task/003-native-smoke",
+      "commit": "fff5cf35edaf63ef8817d5a7b9ce8c44e6f9fe84",
+      "artifacts": [
+        {
+          "path": "reports/TASK-003_native_smoke.md",
+          "mode": "100644",
+          "sha": "95b9f6de0cccacebef1a7bea7bab5c76388c2a0a",
+          "type": "blob"
+        },
+        {
+          "path": "src/Makefile",
+          "mode": "100644",
+          "sha": "1c3b456c3200e70a0c7c46e8b7b9e5f8826283c3",
+          "type": "blob"
+        },
+        {
+          "path": "src/native_probe.c",
+          "mode": "100644",
+          "sha": "774e2e129e5b4293773f1705e2fd353ba7fa8603",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "task/004-display-probe",
+      "commit": "92a209c3c3037eee49102ae6b542a1b4605b26bb",
+      "artifacts": [
+        {
+          "path": "reports/TASK-004_display_probe.md",
+          "mode": "100644",
+          "sha": "7ceba5f6a4eb6393ca067350e811f5987e9de7a6",
+          "type": "blob"
+        },
+        {
+          "path": "src/build_fb_probe.sh",
+          "mode": "100755",
+          "sha": "b4e3078d7d2c8e2672d7028a65e24615bd0b30d5",
+          "type": "blob"
+        },
+        {
+          "path": "src/fb_probe.c",
+          "mode": "100644",
+          "sha": "df184700ae5c38b0893e67da56674067cedb7e86",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "task/005-root-research",
+      "commit": "071e978443d33cdb56b262726ff41bf8d501f597",
+      "artifacts": [
+        {
+          "path": "reports/TASK-005_root_research.md",
+          "mode": "100644",
+          "sha": "7fae3566f9d1b82db1ed9e8a0cac883645a7e2af",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "task/006-root-display-probe",
+      "commit": "583a9b30955a6358b76e95a11e6b4fd90263cec2",
+      "artifacts": [
+        {
+          "path": "reports/TASK-006_root_display_probe.md",
+          "mode": "100644",
+          "sha": "c7bd1ddae001e9e0cf60dbca680bc570aa29806d",
+          "type": "blob"
+        },
+        {
+          "path": "src/build_fb_probe.sh",
+          "mode": "100755",
+          "sha": "b4e3078d7d2c8e2672d7028a65e24615bd0b30d5",
+          "type": "blob"
+        },
+        {
+          "path": "src/fb_probe.c",
+          "mode": "100644",
+          "sha": "df184700ae5c38b0893e67da56674067cedb7e86",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "task/007-visibility-trial",
+      "commit": "3d0c0212d596f8167d0e297a1c45365513027bef",
+      "artifacts": [
+        {
+          "path": "reports/TASK-007_visibility_trial.md",
+          "mode": "100644",
+          "sha": "8c22f2f1caeabf8ef3a4cbbc6179f40e438fc539",
+          "type": "blob"
+        },
+        {
+          "path": "src/build_fb_patch.sh",
+          "mode": "100755",
+          "sha": "e3050b3fb23fc2e7f5a566fffc4b4889669cebbb",
+          "type": "blob"
+        },
+        {
+          "path": "src/fb_patch_trial.c",
+          "mode": "100644",
+          "sha": "83c14a738533db0b99b1c9647ad44eebe82b3aac",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "task/008-visibility-confirmation",
+      "commit": "3f0a2277b9a01fa8170d8766ddf158684462f7f0",
+      "artifacts": [
+        {
+          "path": "reports/TASK-008_visibility_confirmation.md",
+          "mode": "100644",
+          "sha": "52445879efd602a824573e7f85bd6b4375d783a6",
+          "type": "blob"
+        },
+        {
+          "path": "src/build_fb_patch_256.sh",
+          "mode": "100644",
+          "sha": "808689948d1ccfac49a459a23aa69576f5d6aa73",
+          "type": "blob"
+        },
+        {
+          "path": "src/fb_patch_trial_256.c",
+          "mode": "100644",
+          "sha": "78246d8a7f2472cb929d37a425e6e78bdeda6a7b",
+          "type": "blob"
+        }
+      ]
+    },
+    {
+      "branch": "task/009-fullscreen-color",
+      "commit": "e72ce6435331881c4badf5cdba8ce9aa87d84196",
+      "artifacts": [
+        {
+          "path": "reports/TASK-009_fullscreen_color.md",
+          "mode": "100644",
+          "sha": "8be966e8fc2795ba57bef931705b5c64e6230578",
+          "type": "blob"
+        },
+        {
+          "path": "src/build_fb_fullscreen_green.sh",
+          "mode": "100755",
+          "sha": "de03d6ae78653e4d8548aa946662e022c092fcb1",
+          "type": "blob"
+        },
+        {
+          "path": "src/fb_fullscreen_green.c",
+          "mode": "100644",
+          "sha": "711887855b4ac0b46f3796ebf4814b89e02352fd",
+          "type": "blob"
+        }
+      ]
+    }
+  ],
+  "active_task": null,
+  "device_writes_authorized": false,
+  "root_use_authorized_for_new_task": false,
+  "owner_validation": {
+    "task_007": "not_observed (only SuperSU notification)",
+    "task_008": "nem (not observed; menu-derived claims withdrawn)",
+    "task_009": "Nem jelent meg a zöld. Megint az adb engedély megléte jelent meg szöveges üzenetként a képernyőn."
+  },
+  "next_proposed_task": "read-only graphics data path research; not approved or started",
+  "authority_order": [
+    "current owner instruction",
+    "approved supervisor task and guardrails",
+    "supervisor corrected reports and direct owner observations",
+    "machine test reports",
+    "external research (hypotheses unless measured)"
+  ],
+  "snapshot_policy": "Preserve original task branches and exact source/report Git blob IDs. No merge or changes to main. Do not start a new task from the handoff alone."
+}
