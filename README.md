@@ -2,7 +2,7 @@
 
 **Status: initial assessment complete; direct fbdev memory-write display path closed under the tested Android configuration. No persistent implementation approved.**
 
-A legacy Le 1 Pro phone is reported by its owner to accept charging and be visible over USB. The owner recalls rooting it and replacing its original Android system, but its exact model/variant, current ROM, boot state, kernel, architecture and root access have not yet been verified.
+At the start of this assessment, the owner reported that the legacy Le 1 Pro accepted charging and was visible over USB, and recalled rooting it and replacing its original Android system. The first task deliberately began without assuming the exact variant, current ROM, boot state, kernel, architecture or root access.
 
 This project builds on the experience of [YP-G70](https://github.com/lbarjak/YP-G70): establish facts about the installed system before choosing a minimal native application architecture. Do not copy YP-G70's ARMv7, framebuffer or Android-specific assumptions here.
 
@@ -23,7 +23,7 @@ Key reports: [native execution](https://github.com/lbarjak/Le_1_Pro/blob/task/00
 - [Hermes working rules](HERMES_WORKING_RULES.md)
 - [Agent entry point](AGENTS.md)
 
-The first result will be a measured capability matrix and a recommendation: is the device usable, which interfaces are available, and what approaches (native C, LVGL, Android integration or eventually a different Linux environment) are worth exploring? No flashing, bootloader operations, new root, system changes or native deployment in this phase.
+TASK-001 was designed to produce a measured capability matrix and recommendation, with no flashing, bootloader operations, new root, system changes or native deployment in that initial read-only phase. Later separately authorized probes are summarized above.
 
 ## Workflow
 
