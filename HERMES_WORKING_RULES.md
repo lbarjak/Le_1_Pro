@@ -42,3 +42,7 @@ After the report is committed and pushed, play once on the development host for 
     pw-play /usr/share/sounds/freedesktop/stereo/audio-volume-change.oga
 
 No package installations for audio. If unavailable, report it without masking the task status. Final response line: KÉSZ or ELAKADT.
+
+## Human validation and communication — mandatory
+
+Ask the owner in ordinary Hungarian text, **one simple question at a time**. Do not use a multiple-choice menu, preset answers, selection widget, or a required structured response for owner validation. Accept a free-text "igen", "nem", "bizonytalan" or any otherwise relevant answer as-is. A negative answer is a valid result, never something to reject or force into a positive option. If an answer is ambiguous, ask one short plain-text clarifying question; do not keep asking for a preferred response. If the interface cannot reliably accept free text, publish machine results and mark human validation PENDING; the supervisor will obtain the owner's answer directly in chat. Do not invent, paraphrase as a quotation, auto-fill, or claim owner observations from assumed selections. Separate actual owner replies from agent-reported machine measurements. No hardware observation is verified merely because a menu selection appears to have been made.
