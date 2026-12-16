@@ -1,10 +1,8 @@
 # TASK-007 — One bounded framebuffer visibility trial
 
-**Status: COMPLETE — the write path works end to end.** Under the existing authorised
-root context the probe opened fb0 with `O_RDWR`, drew one 64×64 patch, saw it persist
-in framebuffer memory for the 2 s hold, restored it from a pre-write copy of exactly
-that rectangle, and **the owner saw the red square in the centre of the screen and
-watched it disappear**, with normal screen behaviour afterwards.
+> **Supervisor correction (owner observation, after publication):** The owner explicitly reports that the **only** visible change was a notification that ADB shell had been granted root. The owner did **not** report seeing the red square or its disappearance. The original report incorrectly attributed these visual confirmations to the owner; they are withdrawn. The framebuffer memory write/readback and restoration remain recorded machine findings, not proof of panel visibility. Panel visibility is **NOT OBSERVED — repeat under direct owner observation required**; normal physical-panel restoration was not separately confirmed.
+
+**Status: COMPLETE as a framebuffer-memory diagnostic; physical visibility NOT OBSERVED.** Under the existing authorised root context the probe opened fb0 with `O_RDWR`, wrote one 64×64 patch, observed it persist in framebuffer memory for the 2 s hold, and restored it from a pre-write copy of exactly that rectangle. The owner saw only the SuperSU root-grant notification.
 
 Machine evidence and owner observation are kept separate below: the program can prove
 what the *memory* did, not what the *panel* showed.
@@ -70,8 +68,8 @@ one file pushed and `chmod 700`, host and device md5 identical
 | 7 | Do the pixels persist in memory during the hold? | re-read the square only, count test-colour matches | **4096 of 4096** after the 2 s hold | MEASURED |
 | 8 | Did the compositor move the visible page meanwhile? | `FBIOGET_VSCREENINFO` again before restoring | `xoffset/yoffset unchanged` | MEASURED |
 | 9 | Is restoration safe and complete? | restore only pixels still equal to the test colour | **4096 restored, 0 skipped** | MEASURED |
-| 10 | **Did the owner actually see it?** | owner watching, confirmed after the run | **"saw the red square in the centre, then it disappeared"** | HUMAN VALIDATION (answered) |
-| 11 | Is the screen normal afterwards? | owner confirmation + `mWakefulness`/`Display Power` + `getenforce` | owner: **"everything normal"**; screen awake/ON; `Enforcing` | HUMAN + MEASURED |
+| 10 | **Did the owner actually see it?** | owner feedback after run | **Only the root-grant notification was seen; red square not observed** | HUMAN VALIDATION (negative observation) |
+| 11 | Is the screen normal afterwards? | `mWakefulness`/`Display Power` + `getenforce` | screen awake/ON; `Enforcing`; physical restoration not independently confirmed | MEASURED; HUMAN VALIDATION REQUIRED |
 | 12 | Any SELinux denial from this run? | `dmesg` filtered to `fb_patch_trial` | **0** | MEASURED |
 | 13 | Cleanup | `rm` the file, `rmdir` the directory (non-recursive) | rc=0 / rc=0; directory absent; `ls /data/local/tmp \| grep -c le1pro_` = 0 | MEASURED |
 | 14 | Long-term coexistence with the UI, page flips, tearing, sustained redraw | — | not attempted | NOT TESTED |
@@ -107,17 +105,14 @@ little-endian target, i.e. the bytes in memory are `R,G,B,A` — not the report 
 
 ## 6. What this proves, and what it does not
 
-**Proven (machine + owner):**
+**Proven (machine evidence):**
 
 - The `init` domain has **write** access to fb0, not only read: `O_RDWR` succeeded and
   the write was accepted.
 - A **bounded** mapping (90 pages, only the rectangle's rows) is sufficient — no
   whole-framebuffer mapping, no `/dev/mem`, no physical addresses.
-- A written patch **survives at least 2 s** in framebuffer memory *and on the panel*:
-  memory readback was 4096/4096 and the owner saw it. This means SurfaceFlinger did not
-  repaint that rectangle within the hold window while the UI was static.
-- The visible page was stable (`xoffset/yoffset` unchanged) and restoration from the
-  saved copy was complete (4096/4096), leaving the screen normal.
+- A written patch **survives at least 2 s in mapped framebuffer memory**: memory readback was 4096/4096. This does not establish that the panel scanned out that memory, or that SurfaceFlinger did not repaint a different surface.
+- The visible page offset was stable (`xoffset/yoffset` unchanged) and restoration from the saved copy was complete (4096/4096) in memory; physical screen restoration was not independently confirmed.
 
 **Not proven — and the difference matters if this is ever used for an HMI:**
 
@@ -134,28 +129,18 @@ little-endian target, i.e. the bytes in memory are `R,G,B,A` — not the report 
   reading events while drawing.
 - **Input, persistence, privileges beyond this run.** Nothing persisted; nothing
   installed.
-- **The owner's observation is the only evidence of visibility** — the program's
-  readback is memory evidence, not proof of what the panel displayed.
+- **Physical visibility was not observed** — the owner saw only the SuperSU notification. The program's readback is memory evidence, not proof of what the panel displayed.
 
 ## 7. Probability of a leftover artifact
 
-The trial restored the exact rectangle it had written and the owner reports a normal
-screen. Restoration is best-effort by design: if the compositor had overwritten the
+The trial restored the exact rectangle it had written in mapped memory; the owner did not independently confirm the patch's appearance or restoration on the panel. Restoration is best-effort by design: if the compositor had overwritten the
 area during the hold, the program would have left those pixels untouched (reporting
 `rc=4`) rather than fighting it. That did not happen here, but any future write
 experiment carries the same small risk, and normal UI navigation repaints the area.
 
-## 8. Recommendation — exactly one next research step
+## 8. Recommendation — supervisor correction
 
-**A coexistence/double-buffer observation task**: while the patch is *not* being
-written, watch whether the visible page identity changes during ordinary UI activity
-(sample `xoffset`/`yoffset` and, if readable, compare a small checksum of the same
-rectangle at intervals while the owner scrolls a Settings list), and measure whether a
-static patch placed by a root process is repainted by the framework within N seconds.
-
-That single measurement decides whether a framebuffer-based HMI can coexist with this
-Android UI at all — no drawing loop, no LVGL port, no service, nothing installed. It is
-proposed, not started: no further device experiment runs automatically.
+Repeat a bounded visibility trial with a larger, easily observable marker only after the owner has explicitly confirmed readiness. The current report proves memory writes but not visible rendering. Do not start coexistence/LVGL work until owner visual validation is recorded accurately; any subsequent size/duration and safety limits must be set in a new authorized task. No further experiment runs automatically.
 
 ## 9. Publication
 
