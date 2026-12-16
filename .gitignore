@@ -1,0 +1,22 @@
+# Local-only diagnostics, never commit unreviewed device output.
+local/
+private/
+raw/
+logs/
+build/
+*.log
+*.raw
+*.img
+*.bin
+*.elf
+*.apk
+*.dmp
+*.dump
+*.pcap
+*.pcapng
+*.key
+*.pem
+.env
+.env.*
+__pycache__/
+.venv/
