@@ -151,8 +151,8 @@ do not reset/replay/force-migrate, and do not edit `inbox/t590`.
 Resumption of any future task requires explicit owner authorization and a fresh approved task
 from supervisor; the future usage-specific project is separate and not started. Hardware safety,
 privacy and owner free-text validation rules remain in `HERMES_WORKING_RULES.md` and
-`AGENTS.md` (AGENTS.md is retained as the historical handoff entry note; this README is the
-current closure status/index). No firmware, personal device contents, secrets, generated binaries or raw dumps
+`AGENTS.md` (updated closure agent
+instructions; retained hardware/security/privacy/owner-validation rules). No firmware, personal device contents, secrets, generated binaries or raw dumps
 belong in Git.
 
 ## Historical assessment snapshot
