@@ -2,6 +2,47 @@
   "schema": "git_inbox_manifest_v2",
   "version": 2,
   "inbox_ref": "refs/heads/inbox/t590",
-  "pending": [],
+  "pending": [
+    {
+      "id": "TASK-048",
+      "repository": "Le_1_Pro",
+      "ref": "task/048-public-readme",
+      "path": "tasks/TASK-048.md",
+      "commit": "09c48761726c758055962d621b1b16c8978d0778",
+      "content_sha256": "771b9d64ae9baebc158d0cd41d32dcc55f67dc98ee1afe79f478ed2325604f34",
+      "capability_class": "implementation",
+      "bounds": {
+        "max_runtime_seconds": 1800,
+        "max_output_bytes": 16384
+      },
+      "author": "owner",
+      "actor": "chatgpt",
+      "created_utc": "2026-12-18T13:41:40Z",
+      "expires_utc": "2026-12-18T14:41:40Z",
+      "approval": {
+        "schema": "git_inbox_approval_v1",
+        "approval_id": "appr-20261218-task-048",
+        "decision": "approved",
+        "task_id": "TASK-048",
+        "repository": "Le_1_Pro",
+        "ref": "task/048-public-readme",
+        "path": "tasks/TASK-048.md",
+        "commit": "09c48761726c758055962d621b1b16c8978d0778",
+        "content_sha256": "771b9d64ae9baebc158d0cd41d32dcc55f67dc98ee1afe79f478ed2325604f34",
+        "capability_class": "implementation",
+        "max_runtime_seconds": 1800,
+        "max_output_bytes": 16384,
+        "approved_effects": [
+          "analysis_readonly",
+          "project_source_edit",
+          "report_push"
+        ],
+        "scope": "Prepare owner-supplied photo and public-facing README with diagrams; audit reachable repository history before publication; no visibility change or device/config action.",
+        "owner_decision": "legyen inkább nyílt, Letv-one-pro.jpg került a helyi repóba, ha felkerült tedd át ahová való és tedd be a README-be, ahogy a Samsungnál is csináltuk. Lehet pár sínes ábra is.",
+        "recorded_utc": "2026-12-18T13:41:40Z",
+        "expires_utc": "2026-12-18T14:41:40Z"
+      }
+    }
+  ],
   "control": null
 }
