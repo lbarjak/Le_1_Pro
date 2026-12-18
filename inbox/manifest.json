@@ -2,6 +2,49 @@
   "schema": "git_inbox_manifest_v2",
   "version": 2,
   "inbox_ref": "refs/heads/inbox/t590",
-  "pending": [],
+  "pending": [
+    {
+      "id": "TASK-044",
+      "repository": "Le_1_Pro",
+      "ref": "task/044-inbox-smoke",
+      "path": "tasks/TASK-044.md",
+      "commit": "eb3b2acd86c2360fd30e36ac87fda520193f5f2a",
+      "content_sha256": "4651b704781103d7a07aecff144bc403e9290bb748c8f86c7864c72b17bc7e76",
+      "capability_class": "implementation",
+      "bounds": {
+        "max_runtime_seconds": 1800,
+        "max_output_bytes": 16384
+      },
+      "author": "owner",
+      "actor": "chatgpt",
+      "created_utc": "2026-12-18T10:06:07Z",
+      "expires_utc": "2026-12-18T11:06:07Z",
+      "approval": {
+        "schema": "git_inbox_approval_v1",
+        "approval_id": "appr-20261218-task-044",
+        "decision": "approved",
+        "task_id": "TASK-044",
+        "repository": "Le_1_Pro",
+        "ref": "task/044-inbox-smoke",
+        "path": "tasks/TASK-044.md",
+        "commit": "eb3b2acd86c2360fd30e36ac87fda520193f5f2a",
+        "content_sha256": "4651b704781103d7a07aecff144bc403e9290bb748c8f86c7864c72b17bc7e76",
+        "capability_class": "implementation",
+        "max_runtime_seconds": 1800,
+        "max_output_bytes": 16384,
+        "approved_effects": [
+          "analysis_readonly",
+          "dependency_fetch",
+          "host_build",
+          "project_source_edit",
+          "report_push"
+        ],
+        "scope": "Continue agreed native LVGL HMI development on develop using proven baseline, pin official LVGL dependency, host tests/build only; no device/ADB or production change.",
+        "owner_decision": "igen",
+        "recorded_utc": "2026-12-18T10:06:07Z",
+        "expires_utc": "2026-12-18T11:06:07Z"
+      }
+    }
+  ],
   "control": null
 }
