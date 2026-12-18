@@ -93,3 +93,18 @@ After deletion, remote heads are exactly: `main` `9af0f568…`, `production` `20
   notification policy/state edits, no watcher stop. Existing ChatGPT outbox one-shot completion
   message is sent regardless of outcome; exactly one Le_1_Pro watcher is resumed idle after
   ack/notification with unchanged policy/state/binding.
+
+## 5. Owner-approved completion follow-up
+
+After the PARTIAL report above, the owner explicitly asked to finish the TASK-047 closure,
+publish the prepared main documentation and update AGENTS.md. In an interactive owner-present
+turn: AGENTS.md was updated from the historical initial-assessment snapshot to paused/archived
+baseline rules, retaining hardware/security/privacy/owner-validation/archival-inbox rules;
+README note updated accordingly; both committed on main together with the already-prepared
+closure README as **`dd7a14c28ed66e3357eba9e98678b6f6349238cc`** (parent `6a0d0bee7e7a700fd7392f0c16cb8248d3f32319`,
+which is on top of `20dd0494933ff90f4a960bc1250dc45eebde65ce`), pushed normally, and remote
+`refs/heads/main` independently verified to `dd7a14c28ed66e3357eba9e98678b6f6349238cc`.
+Remote `production`/`develop` remain `20dd0494933ff90f4a960bc1250dc45eebde65ce`, `v1.3.0`
+remains on that exact commit, the 22 `archive/2026-12-18/*` tags remain intact, and `inbox/t590`
+was not edited by this follow-up. Both earlier blockers are resolved; no history rewrite,
+force-push, tag deletion, device/build/network action or policy edit occurred.
