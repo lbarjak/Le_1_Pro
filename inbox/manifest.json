@@ -2,50 +2,6 @@
   "schema": "git_inbox_manifest_v2",
   "version": 2,
   "inbox_ref": "refs/heads/inbox/t590",
-  "pending": [
-    {
-      "id": "TASK-046",
-      "repository": "Le_1_Pro",
-      "ref": "task/046-launcher-icon",
-      "path": "tasks/TASK-046.md",
-      "commit": "f69caea6287d8dde0e961529d38574fd4c1b6aef",
-      "content_sha256": "4fbd4c259eece9a3ca29710086c8391697f78b1d314e08700fcb62e7f49d01e2",
-      "capability_class": "implementation",
-      "bounds": {
-        "max_runtime_seconds": 1200,
-        "max_output_bytes": 16384
-      },
-      "author": "owner",
-      "actor": "chatgpt",
-      "created_utc": "2026-12-18T11:05:25Z",
-      "expires_utc": "2026-12-18T12:05:25Z",
-      "approval": {
-        "schema": "git_inbox_approval_v1",
-        "approval_id": "appr-20261218-task-046",
-        "decision": "approved",
-        "task_id": "TASK-046",
-        "repository": "Le_1_Pro",
-        "ref": "task/046-launcher-icon",
-        "path": "tasks/TASK-046.md",
-        "commit": "f69caea6287d8dde0e961529d38574fd4c1b6aef",
-        "content_sha256": "4fbd4c259eece9a3ca29710086c8391697f78b1d314e08700fcb62e7f49d01e2",
-        "capability_class": "implementation",
-        "max_runtime_seconds": 1200,
-        "max_output_bytes": 16384,
-        "approved_effects": [
-          "analysis_readonly",
-          "device_adb_read_only",
-          "device_test_apk_install",
-          "host_build",
-          "project_source_edit",
-          "report_push"
-        ],
-        "scope": "Add requested temporary native launcher icon, build signed v4, ordinary same-package update if accessible without human action; no launcher settings, input or other device actions.",
-        "owner_decision": "Akkor legyen, készítsd el. Egyelőre az ikonkép mindegy",
-        "recorded_utc": "2026-12-18T11:05:25Z",
-        "expires_utc": "2026-12-18T12:05:25Z"
-      }
-    }
-  ],
+  "pending": [],
   "control": null
 }
