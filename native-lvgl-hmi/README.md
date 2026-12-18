@@ -1,8 +1,16 @@
-# Le 1 Pro native LVGL HMI prototype (host-only; TASK-044)
+# Le 1 Pro native LVGL HMI prototype (host-only; TASK-044; icon v4 TASK-046)
 
 Separate native C NativeActivity prototype under `native-lvgl-hmi/`; the proven v2 color/touch
 app source, APKs, key and password remain untouched. No Java/dex, permissions, root, fbdev,
 MQTT or network; no device/ADB/deployment in this task.
+
+Temporary launcher icon (TASK-046): original dark panel with stacked red/yellow/green indicator
+bands, generated deterministically by stdlib-only `tools/make_icon.py` into Android 5.0.2
+density-specific PNG resources `res/mipmap-{mdpi 48,hdpi 72,xhdpi 96,xxhdpi 144,xxxhdpi 192}/
+ic_launcher.png`; manifest references `@mipmap/ic_launcher`. Build versionCode **4** /
+versionName **1.3**, output default `.../build/native-lvgl-hmi-v4/le1pro-lvglhmi-v4.apk`;
+v1/v2/v3 APKs/key/pass are verified unchanged by fail-closed digest/permission checks. No
+launcher settings/shortcuts/input/display changes are performed by the app or build.
 
 ## Pinned dependency
 

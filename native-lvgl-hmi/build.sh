@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Deterministic host-only build of the native LVGL HMI prototype APK (TASK-044).
+# Deterministic host-only build of the native LVGL HMI prototype APK (TASK-044/046).
 # No ADB/device, no network fetch, no key generation, no secrets printed.
-# Preserves native-color-test source, v1/v2 APKs and the existing test key/pass unchanged.
+# Preserves native-color-test source, v1/v2/v3 APKs and the existing test key/pass unchanged.
 set -euo pipefail
 umask 077
 
@@ -18,25 +18,33 @@ V1_APK_SHA256="91ec21d06aab1a92454cecb4aaed7332cb76abea317145895916312a1ff7720d"
 V2_DIR="${LE1PRO_V2_DIR:-$HOME/.local/share/le1pro-android-sdk/build/native-color-touch-v2}"
 V2_APK="$V2_DIR/le1pro-colortest-v2.apk"
 V2_APK_SHA256="c32fe10da62fdd5b54eefd011aa81a64131517e760dfc0675c4f3e64a3a24549"
+V3_DIR="${LE1PRO_V3_DIR:-$HOME/.local/share/le1pro-android-sdk/build/native-lvgl-hmi}"
+V3_APK="$V3_DIR/le1pro-lvglhmi.apk"
+V3_APK_SHA256="d0ca423cc51326b34b9354f0b1e262a7a114c45fedfeffd190d25c4c0da699e5"
 KEYSTORE="$V1_DIR/le1pro-test.keystore"
 PASSFILE="$V1_DIR/.keystore-pass"
-BUILD_DIR="${LE1PRO_LVGL_HMI_BUILD:-$HOME/.local/share/le1pro-android-sdk/build/native-lvgl-hmi}"
+BUILD_DIR="${LE1PRO_LVGL_HMI_BUILD:-$HOME/.local/share/le1pro-android-sdk/build/native-lvgl-hmi-v4}"
 NDK_BIN="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin"
 PACKAGE="hu.barjak.le1pro.colortest"
 
 for f in "$NDK_BIN/aarch64-linux-android21-clang" "$NDK_BIN/armv7a-linux-androideabi21-clang" \
          "$BUILD_TOOLS/aapt2" "$BUILD_TOOLS/zipalign" "$BUILD_TOOLS/apksigner" \
-         "$BUILD_TOOLS/aapt" "$PLATFORM_JAR" "$V1_APK" "$V2_APK" "$KEYSTORE" "$PASSFILE" \
-         "$LVGL_DIR/lvgl.h" "$LVGL_DIR/LICENCE.txt"; do
+         "$BUILD_TOOLS/aapt" "$PLATFORM_JAR" "$V1_APK" "$V2_APK" "$V3_APK" "$KEYSTORE" "$PASSFILE" \
+         "$LVGL_DIR/lvgl.h" "$LVGL_DIR/LICENCE.txt" "$SCRIPT_DIR/tools/make_icon.py"; do
     if [ ! -e "$f" ]; then
         echo "missing required component (fail closed): $f" >&2
         exit 2
     fi
 done
 if [ "$(sha256sum "$V1_APK" | awk '{print $1}')" != "$V1_APK_SHA256" ] \
-        || [ "$(sha256sum "$V2_APK" | awk '{print $1}')" != "$V2_APK_SHA256" ]; then
-    echo "existing v1/v2 APK digest mismatch (fail closed)" >&2
+        || [ "$(sha256sum "$V2_APK" | awk '{print $1}')" != "$V2_APK_SHA256" ] \
+        || [ "$(sha256sum "$V3_APK" | awk '{print $1}')" != "$V3_APK_SHA256" ]; then
+    echo "existing v1/v2/v3 APK digest mismatch (fail closed)" >&2
     exit 3
+fi
+if ! python3 "$SCRIPT_DIR/tools/make_icon.py" --check; then
+    echo "launcher icon resource check failed (fail closed)" >&2
+    exit 8
 fi
 if [ "$(stat -c '%a' "$KEYSTORE")" != "600" ] || [ "$(stat -c '%a' "$PASSFILE")" != "600" ]; then
     echo "test key/passfile must be 0600 (fail closed)" >&2
@@ -51,8 +59,8 @@ if ! grep -q 'MIT licence' "$LVGL_DIR/LICENCE.txt"; then
     exit 6
 fi
 case "$BUILD_DIR" in
-    "$V1_DIR"|"$V1_DIR"/*|"$V2_DIR"|"$V2_DIR"/*)
-        echo "LVGL build directory must be separate from v1/v2 directories" >&2
+    "$V1_DIR"|"$V1_DIR"/*|"$V2_DIR"|"$V2_DIR"/*|"$V3_DIR"|"$V3_DIR"/*)
+        echo "LVGL v4 build directory must be separate from v1/v2/v3 directories" >&2
         exit 7
         ;;
 esac
@@ -98,13 +106,16 @@ compile_abi armeabi-v7a "$NDK_BIN/armv7a-linux-androideabi21-clang"
 APK_UNSIGNED_RAW="$BUILD_DIR/unsigned-raw.apk"
 APK_UNSIGNED="$BUILD_DIR/unsigned.apk"
 APK_ALIGNED="$BUILD_DIR/aligned.apk"
-APK="$BUILD_DIR/le1pro-lvglhmi.apk"
+APK="$BUILD_DIR/le1pro-lvglhmi-v4.apk"
+RES_ZIP="$BUILD_DIR/compiled-res.zip"
+"$BUILD_TOOLS/aapt2" compile --dir "$SCRIPT_DIR/res" -o "$RES_ZIP"
 "$BUILD_TOOLS/aapt2" link \
     -o "$APK_UNSIGNED_RAW" \
     --manifest "$SCRIPT_DIR/AndroidManifest.xml" \
     -I "$PLATFORM_JAR" \
+    -R "$RES_ZIP" \
     --min-sdk-version 21 --target-sdk-version 21 \
-    --version-code 3 --version-name 1.2
+    --version-code 4 --version-name 1.3
 cp "$APK_UNSIGNED_RAW" "$APK_UNSIGNED"
 touch -d "2020-01-01 00:00:00 UTC" "$BUILD_DIR/lib/arm64-v8a/liblvglhmi.so" \
     "$BUILD_DIR/lib/armeabi-v7a/liblvglhmi.so"
@@ -127,10 +138,18 @@ if [ "$CERT_V1" != "$CERT_NEW" ] || [ -z "$CERT_V1" ]; then
     exit 8
 fi
 BADGING="$("$BUILD_TOOLS/aapt" dump badging "$APK")"
-echo "$BADGING" | grep -q "^package: name='$PACKAGE' versionCode='3' versionName='1.2'"
+echo "$BADGING" | grep -q "^package: name='$PACKAGE' versionCode='4' versionName='1.3'"
 echo "$BADGING" | grep -q "^sdkVersion:'21'"
 echo "$BADGING" | grep -q "^targetSdkVersion:'21'"
 echo "$BADGING" | grep -q "native-code: 'arm64-v8a' 'armeabi-v7a'"
+echo "$BADGING" | grep -q "^launchable-activity: name='android.app.NativeActivity'"
+ICON_LINES="$(echo "$BADGING" | grep '^application-icon-')"
+echo "$ICON_LINES" | grep -q "mipmap-mdpi"
+echo "$ICON_LINES" | grep -q "mipmap-hdpi"
+echo "$ICON_LINES" | grep -q "mipmap-xhdpi"
+echo "$ICON_LINES" | grep -q "mipmap-xxhdpi"
+echo "$ICON_LINES" | grep -q "mipmap-xxxhdpi"
+echo "$BADGING" | grep -q "^application: label='Le1Pro LVGL HMI' icon='res/mipmap"
 if "$BUILD_TOOLS/aapt" dump permissions "$APK" | grep -q "uses-permission"; then
     echo "unexpected permission in APK (fail closed)" >&2
     exit 9
