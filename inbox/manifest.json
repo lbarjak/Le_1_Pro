@@ -2,47 +2,6 @@
   "schema": "git_inbox_manifest_v2",
   "version": 2,
   "inbox_ref": "refs/heads/inbox/t590",
-  "pending": [
-    {
-      "id": "TASK-047",
-      "repository": "Le_1_Pro",
-      "ref": "task/047-project-closeout",
-      "path": "tasks/TASK-047.md",
-      "commit": "16a447b476582a4176afb02123837fd8c03540b6",
-      "content_sha256": "ba1831d231bf557bfd2a6ef93858f890c97c713a04dfe9e2c030b7e303c4c18c",
-      "capability_class": "implementation",
-      "bounds": {
-        "max_runtime_seconds": 1200,
-        "max_output_bytes": 16384
-      },
-      "author": "owner",
-      "actor": "chatgpt",
-      "created_utc": "2026-12-18T13:08:34Z",
-      "expires_utc": "2026-12-18T14:08:34Z",
-      "approval": {
-        "schema": "git_inbox_approval_v1",
-        "approval_id": "appr-20261218-task-047",
-        "decision": "approved",
-        "task_id": "TASK-047",
-        "repository": "Le_1_Pro",
-        "ref": "task/047-project-closeout",
-        "path": "tasks/TASK-047.md",
-        "commit": "16a447b476582a4176afb02123837fd8c03540b6",
-        "content_sha256": "ba1831d231bf557bfd2a6ef93858f890c97c713a04dfe9e2c030b7e303c4c18c",
-        "capability_class": "implementation",
-        "max_runtime_seconds": 1200,
-        "max_output_bytes": 16384,
-        "approved_effects": [
-          "analysis_readonly",
-          "project_source_edit",
-          "report_push"
-        ],
-        "scope": "Close and archive repository, documentation and release tag, preserve exact obsolete branch tips via verified immutable tags before redundant branch-ref removal within actual policy; no unique history loss or device changes.",
-        "owner_decision": "tedd rendbe a repót, most lezárjuk, félretesszük amíg kitalálom, mire fogom használni.",
-        "recorded_utc": "2026-12-18T13:08:34Z",
-        "expires_utc": "2026-12-18T14:08:34Z"
-      }
-    }
-  ],
+  "pending": [],
   "control": null
 }
