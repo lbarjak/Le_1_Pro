@@ -1,0 +1,53 @@
+#ifndef LV_CONF_H
+#define LV_CONF_H
+
+/* Minimal LVGL v8.3.11 configuration for the Le 1 Pro native HMI prototype. */
+#define LV_COLOR_DEPTH 32
+#define LV_COLOR_16_SWAP 0
+#define LV_COLOR_SCREEN_TRANSP 0
+#define LV_COLOR_MIX_ROUND_OFS 0
+
+#define LV_MEM_CUSTOM 0
+#define LV_MEM_SIZE (512U * 1024U)
+#define LV_DISP_DEF_REFR_PERIOD 30
+#define LV_TICK_CUSTOM 0
+
+#define LV_USE_LOG 0
+#define LV_USE_ASSERT_NULL 1
+#define LV_USE_ASSERT_MALLOC 1
+#define LV_USE_ASSERT_STYLE 0
+#define LV_USE_ASSERT_MEM_INTEGRITY 0
+#define LV_USE_ASSERT_OBJ 0
+#define LV_ASSERT_HANDLER_INCLUDE <stdlib.h>
+#define LV_ASSERT_HANDLER abort();
+
+#define LV_DRAW_COMPLEX 1
+#define LV_SHADOW_CACHE_SIZE 0
+#define LV_CIRCLE_CACHE_SIZE 0
+#define LV_IMG_CACHE_DEF_SIZE 0
+#define LV_GRADIENT_MAX_STOPS 2
+#define LV_DISP_ROT_MAX_BUF (10 * 1024U)
+
+#define LV_USE_GPU_ARM2D 0
+#define LV_USE_GPU_STM32_DMA2D 0
+#define LV_USE_GPU_SWM341_DMA2D 0
+#define LV_USE_GPU_NXP_PXP 0
+#define LV_USE_GPU_NXP_VG_LITE 0
+#define LV_USE_GPU_SDL 0
+
+#define LV_USE_FONT_PLACEHOLDER 1
+#define LV_FONT_MONTSERRAT_14 1
+#define LV_FONT_DEFAULT &lv_font_montserrat_14
+
+#define LV_USE_THEME_DEFAULT 1
+#define LV_THEME_DEFAULT_DARK 0
+#define LV_THEME_DEFAULT_GROW 1
+#define LV_THEME_DEFAULT_TRANSITION_TIME 80
+
+#define LV_USE_LABEL 1
+#define LV_USE_BTN 1
+#define LV_USE_BTNMATRIX 1
+#define LV_USE_FLEX 1
+#define LV_USE_GRID 0
+
+#endif
