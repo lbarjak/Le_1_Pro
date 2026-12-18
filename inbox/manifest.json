@@ -2,6 +2,48 @@
   "schema": "git_inbox_manifest_v2",
   "version": 2,
   "inbox_ref": "refs/heads/inbox/t590",
-  "pending": [],
+  "pending": [
+    {
+      "id": "TASK-045",
+      "repository": "Le_1_Pro",
+      "ref": "task/045-lvgl-device-trial",
+      "path": "tasks/TASK-045.md",
+      "commit": "d174414dece7474e9307f60efdc4e78712625b7f",
+      "content_sha256": "6c39c0ed3c21a784c7eb93132cf86cdffb25b3a1485a472fbdccd370d7a7c2ea",
+      "capability_class": "implementation",
+      "bounds": {
+        "max_runtime_seconds": 600,
+        "max_output_bytes": 16384
+      },
+      "author": "owner",
+      "actor": "chatgpt",
+      "created_utc": "2026-12-18T10:18:16Z",
+      "expires_utc": "2026-12-18T11:18:16Z",
+      "approval": {
+        "schema": "git_inbox_approval_v1",
+        "approval_id": "appr-20261218-task-045",
+        "decision": "approved",
+        "task_id": "TASK-045",
+        "repository": "Le_1_Pro",
+        "ref": "task/045-lvgl-device-trial",
+        "path": "tasks/TASK-045.md",
+        "commit": "d174414dece7474e9307f60efdc4e78712625b7f",
+        "content_sha256": "6c39c0ed3c21a784c7eb93132cf86cdffb25b3a1485a472fbdccd370d7a7c2ea",
+        "capability_class": "implementation",
+        "max_runtime_seconds": 600,
+        "max_output_bytes": 16384,
+        "approved_effects": [
+          "analysis_readonly",
+          "device_adb_read_only",
+          "device_test_apk_install",
+          "report_push"
+        ],
+        "scope": "One ordinary same-package signed version 3 APK update and launch on existing authorized Le 1 Pro, bounded read-only verification and report; no physical action, device security/settings changes or other device operations.",
+        "owner_decision": "most mehet.",
+        "recorded_utc": "2026-12-18T10:18:16Z",
+        "expires_utc": "2026-12-18T11:18:16Z"
+      }
+    }
+  ],
   "control": null
 }
